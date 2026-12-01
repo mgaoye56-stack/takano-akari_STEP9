@@ -12,4 +12,11 @@ class ProductController extends Controller
 
         return view('home', compact('products'));
     }
+
+public function show($id)
+{
+    $product = Product::findOrFail($id);
+
+    return view('detail', compact('product'));
+}
 }
