@@ -12,6 +12,11 @@
 
     <div class="container mt-5">
         <h1 class="mb-4">商品一覧</h1>
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
 
         <div class="row">
             <!-- 商品カードをここに追加　-->
@@ -24,6 +29,7 @@
                             <p class="card-text">{{ $product->description }}</p>
                             <p class="card-text">{{ number_format($product->price) }}円</p>
                             <p class="card-text">在庫:{{ $product->stock }}</p>
+                            <a href="{{ url('/product/' . $product->id) }}" class="btn btn-primary">詳細を見る</a>
                         </div>
                     </div>
                 </div>
