@@ -12,7 +12,7 @@
 
         @if (session('success'))
             <div class="alert alert-success">
-                {{ seccion('success') }}
+                {{ session('success') }}
             </div>
         @endif
 

@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\MyPageController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\FavoriteController;
 
 // 商品一覧
 Route::get('/', [ProductController::class, 'index']);
@@ -14,11 +17,14 @@ Route::get('/contact', [ProductController::class, 'index']);
 // 購入ボタンから商品一覧
 Route::get('/purchase', [ProductController::class, 'index']);
 
-// ログイン画面から商品一覧
-Route::get('/login', [ProductController::class, 'index']);
+// ログイン画面
+Route::get('/login', [LoginController::class, 'show'])->name('login');
 
-//商品一覧から商品詳細
-Route::get('/product/{id}', [ProductController::class, 'show']);
+// ログイン処理
+Route::post('/login', [LoginController::class, 'login']);
+
+// ログアウト処理
+Route::post('/logout', [LoginController::class, 'logout']);
 
 // 購入画面から商品一覧
 Route::get('/purchase/home', [ProductController::class, 'index']);
@@ -35,19 +41,40 @@ Route::get('/register/login', function() {
     });
 
 // マイページ
-Route::get('/mypage' , [MyPageController::class, 'index']);
+Route::get('/mypage' , [MyPageController::class, 'index'])->middleware('auth');
 
 // 商品新規登録
-Route::get('/product/create', [ProductController::class, 'create']);
+Route::get('/product/create', [ProductController::class, 'create'])->middleware('auth');
 
 // 商品登録処理
-Route::post('/product/store', [ProductController::class, 'store']);
+Route::post('/product/store', [ProductController::class, 'store'])->middleware('auth');
 
-// 出品商品詳細
-Route::get('/mypage/products/{id}', [ProductController::class, 'show']);
+//商品一覧から商品詳細
+Route::get('/product/{id}', [ProductController::class, 'show']);
+
 
 // 商品編集
-Route::get('/mypage/products/{id}/edit', [ProductController::class, 'edit']);
+Route::get('/mypage/products/{id}/edit', [ProductController::class, 'edit'])->middleware('auth');
+
+// 商品更新処理
+Route::put('/mypage/products/{id}', [ProductController::class, 'update'])->middleware('auth');
 
 // アカウント編集
-Route::get('/mypage/account/edit', [AccountController::class, 'edit']);
+Route::get('/mypage/account/edit', [AccountController::class, 'edit'])->middleware('auth');
+
+// アカウント編集処理
+Route::post('/mypage/account/update', [AccountController::class, 'update'])->middleware('auth');
+
+// 出品商品詳細
+Route::get('/mypage/products/{id}', [ProductController::class, 'myShow'])->middleware('auth');
+
+// 新規登録画面
+Route::get('/register', function () {
+    return view('register');
+});
+
+// 新規登録処理
+Route::post('/register', [RegisterController::class, 'store']);
+
+// お気に入りボタン入力処理
+Route::post('/product/{id}/favorite', [FavoriteController::class, 'toggle'])->middleware('auth');

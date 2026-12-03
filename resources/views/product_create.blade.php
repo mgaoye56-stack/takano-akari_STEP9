@@ -35,7 +35,7 @@
 
                 <div class="mb-3">
                     <label for="image" class="form-label">画像URL</label>
-                    <input type="text" name="image" id="image" class="form-control" value="{{ old('image') }}>
+                    <input type="text" name="image" id="image" class="form-control" value="{{ old('image') }}">
                 </div>
 
                 <div class="mb-3">

@@ -4,6 +4,7 @@ services:
     working_dir: /app
     volumes:
       - .:/app
+      - vendor_data:/app/vendor
     ports:
       - "8086:80"
     command: php artisan serve --host=0.0.0.0 --port=80
@@ -41,3 +42,4 @@ services:
 
 volumes:
   step9_php83_mysql_data:
+  vendor_data:

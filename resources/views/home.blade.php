@@ -26,8 +26,8 @@
                         <img src="{{ $product->image }}" class="card-img-top" alt="{{ $product->name }}">
                         <div class="card-body">
                             <h5 class="card-title">{{ $product->name }}</h5>
-                            <p class="card-text">{{ $product->description }}</p>
                             <p class="card-text">{{ number_format($product->price) }}円</p>
+                            <p class="card-text">{{ $product->description }}</p>
                             <p class="card-text">在庫:{{ $product->stock }}</p>
                             <a href="{{ url('/product/' . $product->id) }}" class="btn btn-primary">詳細を見る</a>
                         </div>

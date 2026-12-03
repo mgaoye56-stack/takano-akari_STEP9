@@ -66,19 +66,19 @@ public function edit($id)
 
 public function update(Request $request, $id)
 {
-    $product = Product::findOrFail('id');
+    $product = Product::findOrFail($id);
 
     $request->validate([
-        'name' => 'required'
+        'name' => 'required',
         'description' => 'required',
         'image' => 'required',
         'price' => 'required|integer|min:1',
         'stock' => 'required|integer|min:0',
     ]);
 
-    &product->update($request->all());
+    $product->update($request->all());
 
-    return redirect('/mypage/product/' . $id)
+    return redirect('/mypage/products/' . $id)
         ->with('success', '商品を更新しました。');
 }
 
