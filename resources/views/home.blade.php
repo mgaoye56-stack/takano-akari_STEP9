@@ -12,29 +12,64 @@
 
     <div class="container mt-5">
         <h1 class="mb-4">商品一覧</h1>
+
+        <form action="/" method="GET" class="mb-4">
+            <div class="input-group">
+                <input
+                type="text"
+                name="keyword"
+                class="form-control"
+                placeholder="商品名で検索"
+                value="{{ $keyword ?? '' }}"
+                >
+                <button type="submit" class="btn btn-primary">
+                    検索
+                </button>
+            </div>
+        </form>
+
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
-        <div class="row">
-            <!-- 商品カードをここに追加　-->
-            @foreach ($products as $product)
-                <div class="col-md-4 mb-4">
-                    <div class="card">
-                        <img src="{{ $product->image }}" class="card-img-top" alt="{{ $product->name }}">
-                        <div class="card-body">
-                            <h5 class="card-title">{{ $product->name }}</h5>
-                            <p class="card-text">{{ number_format($product->price) }}円</p>
-                            <p class="card-text">{{ $product->description }}</p>
-                            <p class="card-text">在庫:{{ $product->stock }}</p>
-                            <a href="{{ url('/product/' . $product->id) }}" class="btn btn-primary">詳細を見る</a>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>商品番号</th>
+                        <th>商品名</th>
+                        <th>商品説明</th>
+                        <th>画像</th>
+                        <th>料金 (¥) </th>
+                        <th>詳細</th>
+                    </tr>
+                </thead>
+
+            <!-- 商品カードをここに追加 -->
+                <tbody>
+                    @foreach ($products as $product)
+                        <tr>
+                            <td> {{ $product->id }}</td>
+                            <td> {{ $product->name }}</td>
+                            <td> {{ $product->description }}</td>
+                            <td>
+                                <img src="{{ asset($product->image) }}"
+                                    alt="{{ $product->name }}"
+                                    width="80">
+                            </td>
+                            <td>{{ number_format($product->price) }}円</td>
+                            <td>
+                                <a href="{{ url('/product/' . $product->id) }}"
+                                class="btn btn-primary">
+                                詳細
+                            </a>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
     </div>
-</body>
+    </body>
 </html>

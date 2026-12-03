@@ -8,7 +8,7 @@
 </head>
     <body>
         <div class="container mt-5">
-            <h1 class="text-center mb-5">商品新規登録</h1>
+            <h1 class="text-center mb-5">商品登録</h1>
 
             @if ($errors->any())
                 <div class="alert alert-danger">
@@ -20,7 +20,7 @@
                 </div>
             @endif
 
-            <form action="/product/store" method="POST">
+            <form action="/product/store" method="POST" enctype="multipart/form-data">
                 @csrf 
 
                 <div class="mb-3">
@@ -29,18 +29,13 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="description" class="form-label">商品説明</label>
-                    <textarea name="description" id="description" class="form-control">{{ old('description') }}</textarea>
-                </div>
-
-                <div class="mb-3">
-                    <label for="image" class="form-label">画像URL</label>
-                    <input type="text" name="image" id="image" class="form-control" value="{{ old('image') }}">
-                </div>
-
-                <div class="mb-3">
                     <label for="price" class="form-label">価格</label>
                     <input type="number" name="price" id="price" class="form-control" value="{{ old('price') }}">
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">商品説明</label>
+                    <textarea name="description" id="description" class="form-control">{{ old('description') }}</textarea>
                 </div>
 
                 <div class="mb-3">
@@ -48,7 +43,13 @@
                     <input type="number" name="stock" id="stock" class="form-control" value="{{ old('stock') }}">
                 </div>
 
-                <button type="submit" class="btn btn-primary">登録する</button>
+                <div class="mb-3">
+                    <label for="image" class="form-label">商品画像</label>
+                    <input type="file" name="image" id="image" class="form-control" accept="image/*">
+                </div>
+
+                <a href="/" class="btn btn-secondary">戻る</a>
+                <button type="submit" class="btn btn-primary">登録</button>
             </form>
         </div>
 </body>

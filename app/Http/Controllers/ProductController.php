@@ -7,11 +7,17 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index ()
+    public function index (Request $request)
     {
-        $products = Product::all();
+        // 検索キーワードを取得
+        $keyword = $request->input('keyword');
 
-        return view('home', compact('products'));
+        // 商品を検索
+        $products = Product::when($keyword, function ($query, $keyword) {
+            $query->where('name', 'like', '%' . $keyword . '%');
+        })->get();
+
+        return view('home', compact('products', 'keyword'));
     }
 
 public function show($id)
@@ -68,15 +74,29 @@ public function update(Request $request, $id)
 {
     $product = Product::findOrFail($id);
 
+    // 入力内容を確認
     $request->validate([
         'name' => 'required',
         'description' => 'required',
-        'image' => 'required',
+        'image' => 'nullable|image',
         'price' => 'required|integer|min:1',
         'stock' => 'required|integer|min:0',
     ]);
 
-    $product->update($request->all());
+    // 商品情報を更新
+    $product->name = $request->name;
+    $product->description = $request->description;
+    $product->price = $request->price;
+    $product->stock = $request->stock;
+
+    // 新しい画像が選択されている場合だけ保存
+    if ($request->hasFile('image')) {
+        $imagePath = $request->file('image')->store('products', 'public');
+
+        $product->image = '/storage/' . $imagePath;
+    }
+
+    $product->save();
 
     return redirect('/mypage/products/' . $id)
         ->with('success', '商品を更新しました。');
@@ -87,12 +107,20 @@ public function store(Request $request)
     $request->validate([
         'name' => 'required',
         'description' => 'required',
-        'image' => 'required',
+        'image' => 'required|image',
         'price' => 'required|integer|min:1',
         'stock' => 'required|integer|min:0',
     ]);
 
-    Product::create($request->all());
+    $imagePath = $request->file('image')->store('products', 'public');
+
+    Product::create([
+        'name' => $request->name,
+        'description' => $request->description,
+        'image' => '/storage/' . $imagePath,
+        'price' => $request->price,
+        'stock' => $request->stock,
+    ]);
 
     return redirect('/')
         ->with('success', '商品を登録しました。');

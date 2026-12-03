@@ -19,7 +19,7 @@
                 </ul>
             </div>
                     @endif                
-                <form action="/mypage/products/{{ $product->id }}" method="POST">
+                <form action="/mypage/products/{{ $product->id }}" method="POST" enctype="multipart/form-data">
                     @csrf 
                     @method('PUT')
 
@@ -34,9 +34,18 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="image" class="form-label">画像URL</label>
-                    <input type="text" name="image" id="image" class="form-control" value="{{ old('image', $product->image) }}">
-                </div>
+                    <label for="image" class="form-label">現在の商品画像</label>
+                    <div>
+                        <img src="{{ asset($product->image) }}"
+                        alt="{{ $product->name }}"
+                        width="100">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">新しい画像</label>
+                        <input type="file" name="image" id="image"
+                            class="form-control" accept="image/*">
+                    </div>
 
                 <div class="mb-3">
                     <label for="price" class="form-label">価格</label>
