@@ -13,6 +13,8 @@ class Product extends Model
         'image',
         'price',
         'stock',
+        'company',
+        'user_id',
     ];
 
     public function favorites(): HasMany

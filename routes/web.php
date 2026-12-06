@@ -11,8 +11,10 @@ use App\Http\Controllers\FavoriteController;
 // 商品一覧
 Route::get('/', [ProductController::class, 'index']);
 
-// お問い合わせフォームから商品一覧
-Route::get('/contact', [ProductController::class, 'index']);
+// お問い合わせフォーム
+Route::get('/contact', function () {
+    return view('contact');
+});
 
 // 購入ボタンから商品一覧
 Route::get('/purchase', [ProductController::class, 'index']);

@@ -3,21 +3,31 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Purchase;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
     public function index (Request $request)
-    {
-        // 検索キーワードを取得
+    {   // 検索条件を取得
         $keyword = $request->input('keyword');
+        $minPrice = $request->input('min_price');
+        $maxPrice = $request->input('max_price');
 
         // 商品を検索
         $products = Product::when($keyword, function ($query, $keyword) {
             $query->where('name', 'like', '%' . $keyword . '%');
-        })->get();
+        })
+        ->when($minPrice !== null && $minPrice !== '', function ($query) use ($minPrice) {
+            $query->where('price', '>=', $minPrice);
+        })
+    ->when($maxPrice !== null && $maxPrice !== '', function ($query) use ($maxPrice) {
+        $query->where('price', '<=', $maxPrice);
+    })
+    ->orderBy('id', 'asc')
+    ->get();
 
-        return view('home', compact('products', 'keyword'));
+        return view('home', compact('products', 'keyword', 'minPrice', 'maxPrice'));
     }
 
 public function show($id)
@@ -78,6 +88,7 @@ public function update(Request $request, $id)
     $request->validate([
         'name' => 'required',
         'description' => 'required',
+        'company' => 'required|string|max:255',
         'image' => 'nullable|image',
         'price' => 'required|integer|min:1',
         'stock' => 'required|integer|min:0',
@@ -86,6 +97,7 @@ public function update(Request $request, $id)
     // 商品情報を更新
     $product->name = $request->name;
     $product->description = $request->description;
+    $product->company = $request->company;
     $product->price = $request->price;
     $product->stock = $request->stock;
 
@@ -110,6 +122,7 @@ public function store(Request $request)
         'image' => 'required|image',
         'price' => 'required|integer|min:1',
         'stock' => 'required|integer|min:0',
+        'company' => 'required|string|max:255',
     ]);
 
     $imagePath = $request->file('image')->store('products', 'public');
@@ -120,6 +133,8 @@ public function store(Request $request)
         'image' => '/storage/' . $imagePath,
         'price' => $request->price,
         'stock' => $request->stock,
+        'user_id' => auth()->id(),
+        'company' =>$request->company,
     ]);
 
     return redirect('/')

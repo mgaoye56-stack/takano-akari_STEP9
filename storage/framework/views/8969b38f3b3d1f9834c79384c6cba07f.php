@@ -39,6 +39,11 @@
                 </div>
 
                 <div class="mb-3">
+                    <label for="company" class="form-label">会社名</label>
+                    <input type="text" name="company" id="company" class="form-control" value="<?php echo e(old('company')); ?>">
+                </div>
+
+                <div class="mb-3">
                     <label for="stock" class="form-label">在庫数</label>
                     <input type="number" name="stock" id="stock" class="form-control" value="<?php echo e(old('stock')); ?>">
                 </div>

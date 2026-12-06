@@ -14,7 +14,9 @@
         <h1 class="mb-4">商品一覧</h1>
 
         <form action="/" method="GET" class="mb-4">
-            <div class="input-group">
+            <div class="d-flex align-items-center gap-2">
+
+                <!-- 商品名　-->
                 <input
                 type="text"
                 name="keyword"
@@ -22,7 +24,31 @@
                 placeholder="商品名で検索"
                 value="<?php echo e($keyword ?? ''); ?>"
                 >
-                <button type="submit" class="btn btn-primary">
+
+                <!--最低金額　-->
+                <input
+                    type="number"
+                    name="min_price"
+                    class="form-control"
+                    placeholder="最低金額"
+                    value="<?php echo e($minPrice ?? ''); ?>"
+                    min="0"
+                >
+
+                <span>~</span>
+
+                <!-- 最高金額 -->
+                <input
+                    type="number"
+                    name="max_price"
+                    class="form-control"
+                    placeholder="最高金額"
+                    value="<?php echo e($maxPrice ?? ''); ?>"
+                    min="0"
+                    >
+
+                <!-- 検索ボタン -->    
+                <button type="submit" class="btn btn-primary text-nowrap">
                     検索
                 </button>
             </div>
@@ -65,7 +91,8 @@
                                 <a href="<?php echo e(url('/product/' . $product->id)); ?>"
                                 class="btn btn-primary">
                                 詳細
-                            </a>
+                                </a>
+                            </td>
                         </tr>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </tbody>

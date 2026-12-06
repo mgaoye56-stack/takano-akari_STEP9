@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="container mt-5">
-        <h1 class="text-center mb-5">出品商品詳細</h1>
+        <h1 class="mb-5">出品商品詳細</h1>
 
         @if (session('success'))
             <div class="alert alert-success">
@@ -16,21 +16,47 @@
             </div>
         @endif
 
-        <div class="card mx-auto" style="max-width: 500px">
-            <img src="{{ $product->image }}" class="card-img-top" alt="{{ $product->name }}">
+        <div class="mb-3">
+        <p>商品名:{{ $product->name }}</p>
+        </div>
 
-            <div class="card-body">
-                <h5 class="card-title">{{ $product->name }}</h5>
-                <p class="card-text">{{ $product->description }}</p>
-                <p class="card-text">{{ number_format($product->price) }}円</p>
-                <p class="card-text">在庫: {{ $product->stock }}</p>
+        <div class="mb-3">
+        <p>説明:{{ $product->description }}</p>
+        </div>
+
+        <div class="mb-3">
+            <div class="row align-items-center">
+                <div class="col-2">
+                    <p>画像:</p>
+                </div>
+
+                <div class="col-10 ps-3">
+                    <img src="{{ asset($product->image) }}"
+                        alt="{{ $product->name }}"
+                        class="img-fluid"
+                        style="max-width: 300px;">
+                </div>
+            </div>
+        </div>
+
+                <div class="mb-3">
+                <p>金額:{{ number_format($product->price) }}円</p>
+                </div>
 
                 <a href="{{ url('/mypage/products/' . $product->id . '/edit') }}" class="btn btn-primary">
-                    商品を編集する
+                    編集
                 </a>
 
+                <form action="{{ url('/mypage/products/' . $product->id) }}" method="POST" class="d-inline">
+                    @csrf 
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('この商品を削除しますか？')">
+                        削除
+                    </button>
+                </form>
+
                 <a href="/mypage" class="btn btn-secondary">
-                    マイページに戻る
+                    戻る
                 </a>
             </div>
         </div>

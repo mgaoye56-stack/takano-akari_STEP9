@@ -10,15 +10,38 @@
 </head>
 <body>
     <div class="container mt-5">
-        <h1 class="text-center mb-5">商品詳細</h1>
+        <h1 class="mb-4">商品詳細</h1>
 
-        <div class="card" style="max-width: 500px;">
-            <img src="<?php echo e($product->image); ?>" class="card-img-top" alt="<?php echo e($product->name); ?>">
-            <div class="card-body">
-                <h5 class="card-title"><?php echo e($product->name); ?></h5>
-                <p class="card-text"><?php echo e($product->description); ?></p>
-                <p class="card-text"><?php echo e(number_format($product->price)); ?>円</p>
-                <p class="card-text">在庫<?php echo e($product->stock); ?></p>
+        <div class="mb-3">
+            <h2>商品名:<?php echo e($product->name); ?></h2>
+        </div>
+
+        <div class="mb-3">
+            <p>説明:<?php echo e($product->description); ?></p> 
+        </div>
+
+        <div class="mb-3">
+            <div class="row align-items-center">
+            <div class="col-2">
+            <p>画像:</p>
+        </div>
+
+        <div class="col-10 ps-3">
+            <img src="<?php echo e(asset($product->image)); ?>"
+                alt="<?php echo e($product->name); ?>"
+                class="img-fluid"
+                style="max-width: 300px;">
+            </div>
+        </div>
+    </div>
+
+        <div class="mb-3">
+            <p>金額:<?php echo e(number_format($product->price)); ?>円</p>
+        </div>
+
+        <div class="mb-3">
+            <p>会社:<?php echo e($product->company); ?></p>
+        </div>
 
     <?php if(auth()->guard()->check()): ?>    
         <?php
@@ -26,6 +49,7 @@
                 ->where('product_id', $product->id)
                 ->exists();
         ?>
+        
                 <button
                         type="button"
                         class="favorite-button btn btn-outline-danger mb-3 <?php echo e($isFavorite ? 'text-danger' : ''); ?>"
@@ -34,14 +58,19 @@
                     <?php echo e($isFavorite ? '❤︎': '♡'); ?>
 
                     </button>
-                <?php else: ?>
-                <a href="/login" class="btn btn-outline-danger mb-3">
-                    ♡ ログインしてお気に入り登録
-                </a>
+            <?php else: ?>
+                <button type="button" 
+                class="btn btn-outline-danger mb-3"
+                onclick="this.classList.toggle('btn-outline-danger'); this.classList.toggle('btn-danger');
+                this.innerText = this.classList.contains('btn-danger') ? '❤︎' : '♡'"
+                >
+                    ♡ 
+                </button>
             <?php endif; ?>
 
+            <div class="d-flex gap-2">
                 <a href="<?php echo e(url('/purchase/' . $product->id)); ?>" class="btn btn-success">
-                    購入する
+                    カートに追加する
                 </a>
                 <a href="/" class="btn btn-primary">商品一覧に戻る</a>
             </div>
