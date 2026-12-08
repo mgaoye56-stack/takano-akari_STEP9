@@ -1,20 +1,10 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php $__env->startSection('content'); ?>
 
-    <title>マイページ</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-
-<body>
     <div class="container mt-5">
-        <h1 class="text-center mb-5">マイページ</h1>
+        <h1 class="text-start mb-5">マイページ</h1>
 
         <div class="mb-4">
-            <a href="/mypage/account/edit" class="btn btn-secondary mb-3">
+            <a href="/mypage/account/edit" class="btn btn-primary mb-3">
                 アカウント編集
             </a>
 
@@ -75,6 +65,34 @@
                     </tbody>
                 </table>
             </div>
+            <div class="mt-5 mb-3">
+                <h2>＜購入商品＞</h2>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>商品名</th>
+                            <th>商品説明</th>
+                            <th>料金 (¥)</th>
+                            <th>個数</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php $__currentLoopData = $purchases; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $purchase): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <tr>
+                                <td><?php echo e($purchase->product_name); ?></td>
+                                <td><?php echo e($purchase->product_description); ?></td>
+                                <td><?php echo e(number_format($purchase->price)); ?>円</td>
+                                <td><?php echo e($purchase->quantity); ?></td>
+                            </tr>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    </tbody>
+                </table>
+            </div>
+
         <form action="/logout" method="POST">
             <?php echo csrf_field(); ?> 
             <button type="submit" class="btn btn-danger">
@@ -83,7 +101,8 @@
         </form>
         </div>
     </div>
-</body>
-</html>
 
-<?php /**PATH /app/resources/views/mypage.blade.php ENDPATH**/ ?>
+    <?php $__env->stopSection(); ?>
+
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /app/resources/views/mypage.blade.php ENDPATH**/ ?>

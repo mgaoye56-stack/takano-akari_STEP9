@@ -1,12 +1,5 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>出品商品詳細</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+<?php $__env->startSection('content'); ?>
+
     <div class="container mt-5">
         <h1 class="mb-5">出品商品詳細</h1>
 
@@ -62,6 +55,7 @@
             </div>
         </div>
     </div>
-</body>
-</html>
-<?php /**PATH /app/resources/views/my_product_detail.blade.php ENDPATH**/ ?>
+
+    <?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /app/resources/views/my_product_detail.blade.php ENDPATH**/ ?>

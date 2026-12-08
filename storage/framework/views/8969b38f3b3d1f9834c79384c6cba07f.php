@@ -1,14 +1,7 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>商品新規登録</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-    <body>
+<?php $__env->startSection('content'); ?>
+
         <div class="container mt-5">
-            <h1 class="text-center mb-5">商品登録</h1>
+            <h1 class="text-start mb-5">商品登録</h1>
 
             <?php if($errors->any()): ?>
                 <div class="alert alert-danger">
@@ -57,6 +50,7 @@
                 <button type="submit" class="btn btn-primary">登録</button>
             </form>
         </div>
-</body>
-</html>
-<?php /**PATH /app/resources/views/product_create.blade.php ENDPATH**/ ?>
+
+        <?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /app/resources/views/product_create.blade.php ENDPATH**/ ?>

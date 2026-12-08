@@ -7,6 +7,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\ContactController;
 
 // 商品一覧
 Route::get('/', [ProductController::class, 'index']);
@@ -15,6 +16,9 @@ Route::get('/', [ProductController::class, 'index']);
 Route::get('/contact', function () {
     return view('contact');
 });
+
+// お問い合わせ送信処理
+Route::post('/contact', [ContactController::class, 'store']);
 
 // 購入ボタンから商品一覧
 Route::get('/purchase', [ProductController::class, 'index']);
@@ -32,10 +36,10 @@ Route::post('/logout', [LoginController::class, 'logout']);
 Route::get('/purchase/home', [ProductController::class, 'index']);
 
 // 購入画面から商品詳細
-Route::get('/purchase/{id}', [ProductController::class, 'purchase']);
+Route::get('/purchase/{id}', [ProductController::class, 'purchase'])->middleware('auth');
 
 // 購入処理
-Route::post('/purchase/{id}', [ProductController::class, 'processPurchase']);
+Route::post('/purchase/{id}', [ProductController::class, 'processPurchase'])->middleware('auth');
 
 // 新規ユーザ登録からログイン画面
 Route::get('/register/login', function() {

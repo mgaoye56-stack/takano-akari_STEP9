@@ -12,7 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('purchases', function (Blueprint $table) {
+
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('product_id')->nullable()->constrained()->nullOnDelete();
+            
+            $table->string('product_name');
+            $table->text('product_description');
+            $table->unsignedInteger('quantity');
+            $table->unsignedInteger('price');
+
             $table->timestamps();
         });
     }

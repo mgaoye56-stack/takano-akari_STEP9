@@ -64,6 +64,15 @@ public function processPurchase(Request $request, $id)
     $product->stock -= $quantity;
     $product->save();
 
+    Purchase::create([
+        'user_id' => auth()->id(),
+        'product_id' => $product->id,
+        'product_name' => $product->name,
+        'product_description' => $product->description,
+        'quantity' => $quantity,
+        'price' => $product->price,
+    ]);
+
     return redirect('/purchase/' . $id)
         ->with('success', '購入が完了しました。');
 }
