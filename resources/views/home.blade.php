@@ -5,7 +5,7 @@
     <div class="container mt-5">
         <h1 class="mb-4">商品一覧</h1>
 
-        <form action="/" method="GET" class="mb-4">
+        <form action="/" method="GET" class="mb-4" id="search-form">
             <div class="d-flex align-items-center gap-2">
 
                 <!-- 商品名　-->
@@ -52,42 +52,36 @@
             </div>
         @endif
 
-        <div class="table-responsive">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>商品番号</th>
-                        <th>商品名</th>
-                        <th>商品説明</th>
-                        <th>画像</th>
-                        <th>料金 (¥) </th>
-                        <th>詳細</th>
-                    </tr>
-                </thead>
-
-            <!-- 商品カードをここに追加 -->
-            <tbody>
-                @foreach ($products as $product)
-                    <tr>
-                            <td>{{ $product->id }}</td>
-                            <td>{{ $product->product_name }}</td>
-                            <td>{{ $product->description }}</td>
-                            <td>
-                            <img src="{{ asset($product->img_path) }}"
-                            alt="{{ $product->product_name }}"
-                            width="80">
-                            </td>
-                            <td>{{ number_format($product->price) }}円</td>
-                            <td>
-                            <a href="{{ url('/product/' . $product->id) }}"
-                                class="btn btn-primary">
-                                詳細
-                            </a>
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div id="product-list">
+            @include('partials.product_list')
+        </div>   
     </div>
-</div>
-    @endsection
+
+    <script>
+        document.getElementById('search-form').addEventListener('submit', function (event) {
+    // 通常のページ遷移を止める
+    event.preventDefault();
+
+    // 入力された検索条件を取得する
+    const form = this;
+    const params = new URLSearchParams(new FormData(form));
+
+    // Ajaxで検索結果を取得する
+    fetch(form.action + '?' + params.toString(), {
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'text/html'
+        }
+    })
+    .then(response => response.text())
+    .then(html => {
+        // 商品一覧だけを差し替える
+        document.getElementById('product-list').innerHTML = html;
+    })
+    .catch(error => {
+        console.error('検索エラー:', error);
+    });
+});
+</script>
+@endsection
+

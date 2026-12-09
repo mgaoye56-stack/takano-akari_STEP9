@@ -37,8 +37,14 @@ class ProductController extends Controller
         ->orderBy('id', 'asc')
         ->get();
     
+        // Ajax検索の場合は商品一覧だけを返す
+        if ($request->ajax()) {
+        return view('partials.product_list', compact('products'));
+        }
+
+        // 通常アクセスの場合は商品一覧画面全体を返す
         return view('home', compact('products', 'keyword', 'minPrice', 'maxPrice'));
-    }
+        }
 
 public function show($id)
 {
@@ -104,8 +110,8 @@ public function processPurchase(PurchaseRequest $request, $id)
         ]);
     });
 
-    return redirect('/purchase/' . $id)
-        ->with('success', '購入が完了しました。');
+    return redirect('/')
+    ->with('success', '購入が完了しました。');
 }
 
 public function create()

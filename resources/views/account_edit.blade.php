@@ -13,6 +13,10 @@
                 <input type="text" name="name_kanji" id="name_kanji"
                     class="form-control"
                     value="{{ old('name_kanji', $user->name_kanji) }}">
+
+                    @error('name_kanji')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
             </div>
 
             <div class="mb-3">
@@ -20,6 +24,10 @@
                 <input type="email" name="email" id="email"
                     class="form-control"
                     value="{{ old('email', $user->email) }}">
+
+                    @error('email')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
             </div>
 
             <div class="mb-3">
@@ -27,6 +35,10 @@
                 <input type="text" name="name" id="name"
                     class="form-control"
                     value="{{ old('name', $user->name) }}">
+
+                    @error('name')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
             </div>
 
             <div class="mb-3">
@@ -34,6 +46,10 @@
                 <input type="text" name="name_kana" id="name_kana"
                     class="form-control"
                     value="{{ old('name_kana', $user->name_kana) }}">
+
+                    @error('name_kana')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
             </div>
 
             <a href="/mypage" class="btn btn-secondary">戻る</a>

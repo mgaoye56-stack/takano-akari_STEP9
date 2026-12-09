@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\UpdateAccountRequest;
 
 class AccountController extends Controller
 {
@@ -15,20 +15,16 @@ class AccountController extends Controller
     }
 
     // アカウント更新処理
-    public function update(Request $request)
+    public function update(UpdateAccountRequest $request)
     {
-        $user = auth()->user();
+    $user = auth()->user();
 
-        $validated = $request->validate([
-            'name_kanji' => 'required|string|max:255',
-            'name' => 'required|string|max:255',
-            'name_kana' => 'nullable|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
-        ]);
+    // バリデーション済みのデータを取得
+    $validated = $request->validated();
 
-        $user->update($validated);
+    $user->update($validated);
 
-        return redirect('/mypage')
-            ->with('success', 'アカウント情報を更新しました。');
+    return redirect('/mypage')
+        ->with('success', 'アカウント情報を更新しました。');
     }
 }
