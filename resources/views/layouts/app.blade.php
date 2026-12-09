@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cytech EC</title>
 
@@ -50,9 +51,9 @@
         マイページ
     </a>
 
-<span class="text-dark">
-    ログインユーザー:{{ auth()->user()?->username ?? auth()->user()?->name ?? '' }}
-</span>
+    <span class="text-dark">
+    ログインユーザー:{{ auth()->user()?->name_kanji ?? auth()->user()?->name ?? '' }}
+    </span>
 
     <form action="{{ url('/logout') }}" method="POST" class="m-0">
         @csrf 

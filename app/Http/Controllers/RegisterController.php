@@ -4,30 +4,24 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
+// 新規ユーザ登録
 class RegisterController extends Controller
 {
-public function store(Request $request)
-{
-    $request->validate([
-        'username' => 'required',
-        'email' => 'required|email|unique:users,email',
-        'name' => 'required',
-        'kana' => 'required',
-        'password' => 'required|min:8|confirmed',
-    ]);
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name_kanji' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            'name_kana' => 'nullable|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+            'company_id' => 'nullable|exists:companies,id',
+        ]);
 
-    User::create([
-        'username' => $request->username,
-        'email' => $request->email,
-        'name' => $request->name,
-        'kana' => $request->kana,
-        'password' => Hash::make($request->password),
-    ]);
+        User::create($validated);
 
-    return redirect('/login')
-        ->with('success', '新規登録が完了しました。');
+        return redirect('/login')
+            ->with('success', '新規登録が完了しました。');
+    }
 }
-}
-

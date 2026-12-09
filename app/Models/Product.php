@@ -4,21 +4,41 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
     protected $fillable = [
-        'name', 
-        'description',
-        'image',
+        'user_id',
+        'company_id',
+        'product_name',
         'price',
         'stock',
-        'company',
-        'user_id',
+        'description',
+        'img_path',
     ];
 
-    public function favorites(): HasMany
+    // 出品者
+    public function user(): BelongsTo
     {
-        return $this->hasMany(Favorite::class);
+        return $this->belongsTo(User::class);
+    }
+
+    // 会社
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    // 売上・購入履歴
+    public function sales(): HasMany
+    {
+        return $this->hasMany(Sale::class);
+    }
+
+    // いいね
+    public function likes(): HasMany
+    {
+        return $this->hasMany(Like::class);
     }
 }

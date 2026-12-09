@@ -12,15 +12,14 @@
 
             <div class="row">
 
-                <div class="col-6">
-                    <div class="col-12">ユーザ名:{{ $user->username }}</div>
-                    <div class="col-12">Eメール:{{ $user->email }}</div>
-                </div>
+            <div class="col-6">
+                <div class="col-12">ユーザ名:{{ $user->name_kanji }}</div>
+                <div class="col-12">Eメール:{{ $user->email }}</div>
+            </div>
 
-                <div class="col-6">  
-                    <div class="col-12">名前:{{ $user->name }}</div>
-                    <div class="col-12">カナ:{{ $user->kana }}</div>
-                </div>
+            <div class="col-6">
+                <div class="col-12">名前:{{ $user->name }}</div>
+                <div class="col-12">カナ:{{ $user->name_kana }}</div>
             </div>
         </div>
 
@@ -46,25 +45,25 @@
 
                 <tbody>
                     @foreach ($products as $product)
-                        <tr>
-                            <td>{{ $product->id }}</td>
-                            <td>{{ $product->name }}</td>
-                            <td>{{ $product->description }}</td>
-                            <td>
-                                <img src="{{ asset($product->image) }}"
-                                    alt="{{ $product->name }}"
-                                    width="80">
-                            </td>
-                            <td>{{ number_format($product->price) }}円</td>
-                            <td>
-                                <a href="{{ url('/mypage/products/' . $product->id) }}"
-                                class="btn btn-primary">
-                                詳細
-                                </a>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
+                <tr>
+                    <td>{{ $product->id }}</td>
+                    <td>{{ $product->product_name }}</td>
+                    <td>{{ $product->description }}</td>
+                    <td>
+                <img src="{{ asset($product->img_path) }}"
+                    alt="{{ $product->product_name }}"
+                    width="80">
+                </td>
+                    <td>{{ number_format($product->price) }}円</td>
+                    <td>
+                <a href="{{ url('/mypage/products/' . $product->id) }}"
+                    class="btn btn-primary">
+                    詳細
+                </a>
+            </td>
+        </tr>
+    @endforeach
+</tbody>
                 </table>
             </div>
             <div class="mt-5 mb-3">
@@ -83,15 +82,19 @@
                     </thead>
 
                     <tbody>
-                        @foreach ($purchases as $purchase)
-                            <tr>
-                                <td>{{ $purchase->product_name }}</td>
-                                <td>{{ $purchase->product_description }}</td>
-                                <td>{{ number_format($purchase->price) }}円</td>
-                                <td>{{ $purchase->quantity }}</td>
-                            </tr>
+                    @foreach ($purchases as $purchase)
+                    <tr>
+                    <td>{{ $purchase->product?->product_name ?? '商品情報なし' }}</td>
+                    <td>{{ $purchase->product?->description ?? '商品情報なし' }}</td>
+                        <td>
+                        {{ $purchase->product
+                            ? number_format($purchase->product->price) . '円'
+                            : '-' }}
+                            </td>
+                        <td>{{ $purchase->quantity }}</td>
+                        </tr>
                         @endforeach
-                    </tbody>
+                        </tbody>
                 </table>
             </div>
 

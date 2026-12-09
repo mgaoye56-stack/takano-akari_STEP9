@@ -66,28 +66,28 @@
                 </thead>
 
             <!-- 商品カードをここに追加 -->
-                <tbody>
-                    @foreach ($products as $product)
-                        <tr>
-                            <td> {{ $product->id }}</td>
-                            <td> {{ $product->name }}</td>
-                            <td> {{ $product->description }}</td>
+            <tbody>
+                @foreach ($products as $product)
+                    <tr>
+                            <td>{{ $product->id }}</td>
+                            <td>{{ $product->product_name }}</td>
+                            <td>{{ $product->description }}</td>
                             <td>
-                                <img src="{{ asset($product->image) }}"
-                                    alt="{{ $product->name }}"
-                                    width="80">
+                            <img src="{{ asset($product->img_path) }}"
+                            alt="{{ $product->product_name }}"
+                            width="80">
                             </td>
                             <td>{{ number_format($product->price) }}円</td>
                             <td>
-                                <a href="{{ url('/product/' . $product->id) }}"
+                            <a href="{{ url('/product/' . $product->id) }}"
                                 class="btn btn-primary">
                                 詳細
-                                </a>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+                            </a>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     </div>
+</div>
     @endsection

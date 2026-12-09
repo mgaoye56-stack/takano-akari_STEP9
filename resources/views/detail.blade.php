@@ -5,9 +5,7 @@
     <div class="container mt-5">
         <h1 class="mb-4">商品詳細</h1>
 
-        <div class="mb-3">
-            <h2>商品名:{{ $product->name }}</h2>
-        </div>
+        <h2>商品名:{{ $product->product_name }}</h2>
 
         <div class="mb-3">
             <p>説明:{{ $product->description }}</p> 
@@ -19,12 +17,10 @@
             <p>画像:</p>
         </div>
 
-        <div class="col-10 ps-3">
-            <img src="{{ asset($product->image) }}"
-                alt="{{ $product->name }}"
-                class="img-fluid"
-                style="max-width: 300px;">
-            </div>
+        <img src="{{ asset($product->img_path) }}"
+            alt="{{ $product->product_name }}"
+            class="img-fluid"
+            style="max-width: 300px;">
         </div>
     </div>
 
@@ -32,24 +28,23 @@
             <p>金額:{{ number_format($product->price) }}円</p>
         </div>
 
-        <div class="mb-3">
-            <p>会社:{{ $product->company }}</p>
-        </div>
+        <p>会社:{{ $product->company?->company_name }}</p>
 
     @auth    
-        @php
-            $isFavorite = auth()->user()->favorites()
-                ->where('product_id', $product->id)
-                ->exists();
-        @endphp
-        
-                <button
-                        type="button"
-                        class="favorite-button btn btn-outline-danger mb-3 {{ $isFavorite ? 'text-danger' : '' }}"
-                        data-product-id="{{ $product->id }}"
-                    >
-                    {{ $isFavorite ? '❤︎': '♡' }}
-                    </button>
+    @php
+    $isLiked = auth()->user()->likes()
+        ->where('product_id', $product->id)
+        ->exists();
+    @endphp
+
+    <button
+    type="button"
+    class="like-button btn btn-outline-danger mb-3 {{ $isLiked ? 'text-danger' : '' }}"
+    data-product-id="{{ $product->id }}"
+    >
+    
+    {{ $isLiked ? '❤︎' : '♡' }}
+</button>
             @else
                 <button type="button" 
                 class="btn btn-outline-danger mb-3"

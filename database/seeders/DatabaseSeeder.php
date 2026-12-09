@@ -2,24 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Company;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // 会社データを登録
+        Company::insert([
+            ['company_name' => '株式会社サンプルA'],
+            ['company_name' => '株式会社サンプルB'],
+            ['company_name' => '株式会社サンプルC'],
+            ['company_name' => '株式会社サンプルD'],
+            ['company_name' => '株式会社サンプルE'],
         ]);
     }
 }

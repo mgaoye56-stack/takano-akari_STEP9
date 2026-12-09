@@ -6,7 +6,7 @@ use App\Http\Controllers\MyPageController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
-use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\ContactController;
 
 // 商品一覧
@@ -71,6 +71,10 @@ Route::get('/mypage/account/edit', [AccountController::class, 'edit'])->middlewa
 // アカウント編集処理
 Route::post('/mypage/account/update', [AccountController::class, 'update'])->middleware('auth');
 
+// 商品削除
+Route::delete('/mypage/products/{id}', [ProductController::class, 'destroy'])
+    ->middleware('auth');
+    
 // 出品商品詳細
 Route::get('/mypage/products/{id}', [ProductController::class, 'myShow'])->middleware('auth');
 
@@ -82,5 +86,6 @@ Route::get('/register', function () {
 // 新規登録処理
 Route::post('/register', [RegisterController::class, 'store']);
 
-// お気に入りボタン入力処理
-Route::post('/product/{id}/favorite', [FavoriteController::class, 'toggle'])->middleware('auth');
+// いいねボタン処理
+Route::post('/product/{id}/like', [LikeController::class, 'toggle'])
+    ->middleware('auth');

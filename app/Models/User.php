@@ -2,46 +2,31 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
+        'name_kanji',
+        'name_kana',
         'email',
         'password',
-        'username',
-        'kana',
+        'company_id',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -50,8 +35,27 @@ class User extends Authenticatable
         ];
     }
 
-    public function favorites(): HasMany
+    // 所属会社
+    public function company(): BelongsTo
     {
-        return $this->hasMany(Favorite::class);
+        return $this->belongsTo(Company::class);
+    }
+
+    // 出品商品
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    // 購入履歴
+    public function sales(): HasMany
+    {
+        return $this->hasMany(Sale::class);
+    }
+
+    // いいね
+    public function likes(): HasMany
+    {
+        return $this->hasMany(Like::class);
     }
 }

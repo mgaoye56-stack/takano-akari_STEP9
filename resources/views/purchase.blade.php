@@ -30,16 +30,16 @@
 
         <div class="mx-auto" style="max-width: 500px;">
             <div class="card-body">
-                <h5 class="card-title">商品名:{{ $product->name}}</h5>
+                <h5 class="card-title">商品名:{{ $product->product_name }}</h5>
                 <p class="card-text">説明:{{ $product->description }}</p>
 
                 <div class="mb-3">
                     <div class="row align-items-center">
                         <div class="col-10 ps-3">
-                            <img src="{{ asset($product->image) }}"
-                                alt="{{ $product->name }}"
-                                class="img-fluid"
-                                style="max-width: 300px;">
+                        <img src="{{ asset($product->img_path) }}"
+                            alt="{{ $product->product_name }}"
+                            class="img-fluid"
+                            style="max-width: 300px;">
                         </div>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
 
                 <p class="card-text">金額:{{ number_format($product->price) }}円</p>
                 <p class="card-text">残り:{{ $product->stock }}</p>
-                <p class="card-text">会社:{{ $product->company }}</p>
+                <p class="card-text">会社:{{ $product->company?->company_name }}</p>
 
                 <button type="submit" class="btn btn-success">
                     購入する
