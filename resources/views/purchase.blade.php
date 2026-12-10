@@ -2,8 +2,8 @@
 
 @section('content')
 
-<div class="container mt-5 px-4">
-    <div style="max-width: 500px;">
+    <div class="container mt-5 px-4">
+        <div class="purchase-container">
         <h1 class="mb-4">購入画面</h1>
 
         @if (session('success'))
@@ -28,7 +28,7 @@
             </div>
         @endif
 
-        <div class="mx-auto" style="max-width: 500px;">
+        <div class="mx-auto purchase-container">
             <div class="card-body">
 
                 <h5 class="card-title">
@@ -44,8 +44,7 @@
                         <div class="col-10 ps-3">
                             <img src="{{ asset($product->img_path) }}"
                                 alt="{{ $product->product_name }}"
-                                class="img-fluid"
-                                style="max-width: 300px;">
+                                class="img-fluid product-image">
                         </div>
                     </div>
                 </div>
@@ -150,14 +149,5 @@
     </div>
 </div>
 
-<script>
-    // モーダルを開くときに入力された数量を表示する
-    document.getElementById('purchaseConfirmModal')
-        .addEventListener('show.bs.modal', function () {
-            const quantity = document.getElementById('quantity').value;
-
-            document.getElementById('confirm-quantity').textContent = quantity;
-        });
-</script>
-
+<script src="{{ asset('js/purchase.js') }}"></script>
 @endsection

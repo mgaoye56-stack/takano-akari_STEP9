@@ -7,26 +7,7 @@
     <title>Cytech EC</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #F8FAFB;
-            color: #526574;
-        }
-
-        header {
-            background-color: #DCE6EC;
-        }
-
-        main {
-            background-color: #F8FAFB;
-        }
-
-        footer {
-                background-color: #E8EEF1;
-        }
-    </style>
-    
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 </head>
 
 <body>

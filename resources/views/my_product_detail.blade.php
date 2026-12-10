@@ -26,8 +26,7 @@
                 <div class="col-10 ps-3">
                 <img src="{{ asset($product->img_path) }}"
                     alt="{{ $product->product_name }}"
-                    class="img-fluid"
-                    style="max-width: 300px;">
+                    class="img-fluid product-image">
                 </div>
             </div>
 
@@ -42,14 +41,18 @@
                 <a href="{{ url('/mypage/products/' . $product->id . '/edit') }}" class="btn btn-primary">
                     編集
                 </a>
+            <form action="{{ url('/mypage/products/' . $product->id) }}"
+                method="POST"
+                class="d-inline"
+                id="delete-product-form">
 
-                <form action="{{ url('/mypage/products/' . $product->id) }}" method="POST" class="d-inline">
-                    @csrf 
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger" onclick="return confirm('この商品を削除しますか？')">
-                        削除
-                    </button>
-                </form>
+                @csrf
+                @method('DELETE')
+
+                <button type="submit" class="btn btn-danger">
+                    削除
+                </button>
+            </form>
 
                 <a href="/mypage" class="btn btn-secondary">
                     戻る
@@ -57,5 +60,5 @@
             </div>
         </div>
     </div>
-
+    <script src="{{ asset('js/my-product-detail.js') }}"></script>
     @endsection

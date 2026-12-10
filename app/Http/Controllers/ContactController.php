@@ -2,39 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\ContactRequest;
 use App\Models\Contact;
-use Illuminate\Support\Facades\Validator;
 
 class ContactController extends Controller
 {
-    public function store(Request $request)
+    public function store(ContactRequest $request)
     {
-        // 入力内容をチェック
-        $validator = Validator::make($request->all(),[
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|max:255',
-        'message' => 'required|string',
-        ], [
-            'name.required' => '名前を入力してください。',
-            'name.max' => '名前は255文字以内で入力してください。',
-            'email.required' => 'メールアドレスを入力してください。',
-            'email.email' => '正しいメールアドレスを入力してください。',
-            'email.max' => 'メールアドレスは255文字以内で入力してください。',
-            'message.required' => 'お問い合わせ内容を入力してください。',
-        ]);
+        // 入力チェック済みの内容を取得
+        $validated = $request->validated();
 
-        // 入力エラーがある場合
-        if ($validator->fails()) {
-            return redirect('/contact')
-            ->withErrors($validator)
-            ->withInput();
-        }
+        // Modelを呼び出してお問い合わせを登録
+        Contact::createContact($validated);
 
-        // お問い合わせ内容を保存
-        Contact::create($validator->validated());
-
-        // 完了メッセージを表示
-        return redirect('/contact')->with('success', 'お問い合わせを受け付けました。');
+        // 商品一覧画面へ戻る
+        return redirect('/')
+            ->with('success', 'お問い合わせを受け付けました。');
     }
 }

@@ -79,7 +79,8 @@
 
         <div class="mt-5">
             <button type="submit" class="btn btn-primary">更新</button>
-            <a href="/mypage" class="btn btn-secondary">戻る</a>
+            <a href="{{ url('/mypage/products/' . $product->id) }}"
+                class="btn btn-secondary">戻る</a>
         </div>
     </form>
 </div>

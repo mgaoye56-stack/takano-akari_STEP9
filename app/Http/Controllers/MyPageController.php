@@ -2,26 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Product;
-use App\Models\Sale;
 use Illuminate\Support\Facades\Auth;
 
 class MyPageController extends Controller
 {
     public function index()
     {
+        // ログイン中のユーザを取得
         $user = Auth::user();
 
-        $products = Product::where('user_id', $user->id)
-            ->orderBy('id', 'asc')
-            ->get();
+        // Modelから出品商品を取得
+        $products = $user->getMyProducts();
 
-            $purchases = Sale::where('user_id', $user->id)
-            ->with('product')
-            ->orderBy('id', 'asc')
-            ->get();
-        
+        // Modelから購入履歴を取得
+        $purchases = $user->getPurchaseHistory();
+
         return view('mypage', compact('user', 'products', 'purchases'));
     }
 }

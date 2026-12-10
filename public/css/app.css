@@ -1,0 +1,24 @@
+body {
+    background-color: #F8FAFB;
+    color: #526574;
+}
+
+header {
+    background-color: #DCE6EC;
+}
+
+main {
+    background-color: #F8FAFB;
+}
+
+footer {
+    background-color: #E8EEF1;
+}
+
+.purchase-container {
+    max-width: 500px;
+}
+
+.product-image {
+    max-width: 300px;
+}

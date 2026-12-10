@@ -22,4 +22,10 @@ class Company extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    // 会社IDの昇順で取得
+    public static function getAllCompanies()
+    {
+    return self::orderBy('id', 'asc')->get();
+    }
 }

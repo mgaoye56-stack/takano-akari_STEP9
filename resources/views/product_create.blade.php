@@ -60,7 +60,7 @@
                 class="form-control" accept="image/*">
         </div>
 
-        <a href="/" class="btn btn-secondary">戻る</a>
+        <a href="/mypage" class="btn btn-secondary">戻る</a>
         <button type="submit" class="btn btn-primary">登録</button>
     </form>
 </div>

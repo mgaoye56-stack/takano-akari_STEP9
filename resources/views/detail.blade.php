@@ -16,11 +16,9 @@
             <div class="col-2">
             <p>画像:</p>
         </div>
-
         <img src="{{ asset($product->img_path) }}"
             alt="{{ $product->product_name }}"
-            class="img-fluid"
-            style="max-width: 300px;">
+            class="img-fluid product-image">
         </div>
     </div>
 
@@ -45,15 +43,12 @@
     
     {{ $isLiked ? '❤︎' : '♡' }}
 </button>
-            @else
-                <button type="button" 
-                class="btn btn-outline-danger mb-3"
-                onclick="this.classList.toggle('btn-outline-danger'); this.classList.toggle('btn-danger');
-                this.innerText = this.classList.contains('btn-danger') ? '❤︎' : '♡'"
-                >
-                    ♡ 
-                </button>
-            @endauth
+    @else
+        <button type="button"
+            class="guest-like-button btn btn-outline-danger mb-3">
+            ♡
+        </button>
+    @endauth
 
             <div class="d-flex gap-2">
                 <a href="{{ url('/purchase/' . $product->id) }}" class="btn btn-success">
@@ -64,4 +59,5 @@
         </div>
     </div>
     <script src="{{ asset('js/favorite.js') }}"></script>
+    <script src="{{ asset('js/product-detail.js') }}"></script>
     @endsection

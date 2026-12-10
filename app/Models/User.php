@@ -58,4 +58,32 @@ class User extends Authenticatable
     {
         return $this->hasMany(Like::class);
     }
+        // 出品商品を商品番号の昇順で取得
+        public function getMyProducts()
+        {
+            return $this->products()
+                ->orderBy('id', 'asc')
+                ->get();
+        }
+    
+        // 購入履歴を購入番号の昇順で取得
+        public function getPurchaseHistory()
+        {
+            return $this->sales()
+                ->with('product')
+                ->orderBy('id', 'asc')
+                ->get();
+        }
+        
+        // 新規ユーザを登録
+        public static function createUser(array $userData): User
+        {
+            return self::create($userData);
+        }
+
+        // アカウント情報を更新
+        public function updateAccount(array $accountData): bool
+        {
+            return $this->update($accountData);
+        }
 }

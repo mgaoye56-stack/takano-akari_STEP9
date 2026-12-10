@@ -4,13 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Company;
-use App\Models\Sale;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Http\Requests\PurchaseRequest;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {
@@ -22,20 +19,14 @@ class ProductController extends Controller
         $maxPrice = $request->input('max_price');
     
         // 商品を検索
-        $products = Product::when(auth()->check(), function ($query) {
-            $query->where('user_id', '!=', auth()->id());
-        })
-        ->when($keyword, function ($query, $keyword) {
-            $query->where('product_name', 'like', '%' . $keyword . '%');
-        })
-        ->when($minPrice !== null && $minPrice !== '', function ($query) use ($minPrice) {
-            $query->where('price', '>=', $minPrice);
-        })
-        ->when($maxPrice !== null && $maxPrice !== '', function ($query) use ($maxPrice) {
-            $query->where('price', '<=', $maxPrice);
-        })
-        ->orderBy('id', 'asc')
-        ->get();
+        $excludeUserId = auth()->id();
+
+        $products = Product::searchProducts(
+            $keyword,
+            $minPrice,
+            $maxPrice,
+            $excludeUserId
+        );
     
         // Ajax検索の場合は商品一覧だけを返す
         if ($request->ajax()) {
@@ -46,23 +37,23 @@ class ProductController extends Controller
         return view('home', compact('products', 'keyword', 'minPrice', 'maxPrice'));
         }
 
-public function show($id)
-{
-    $product = Product::findOrFail($id);
+        public function show($productId)
+        {
+            $product = Product::findProduct($productId);
+        
+            return view('detail', compact('product'));
+        }
 
-    return view('detail', compact('product'));
-}
-
-public function myShow($id)
+public function myShow($productId)
 {
-    $product = auth()->user()->products()->findOrFail($id);
+    $product = Product::findUserProduct($productId, auth()->id());
 
     return view('my_product_detail', compact('product'));
 }
 
-public function purchase($id)
+public function purchase($productId)
 {
-    $product = Product::findOrFail($id);
+    $product = Product::findProduct($productId);
 
     if ((int) $product->user_id === (int) auth()->id()) {
         abort(403);
@@ -72,85 +63,58 @@ public function purchase($id)
 }
 
 
-public function processPurchase(PurchaseRequest $request, $id)
+public function processPurchase(PurchaseRequest $request, $productId)
 {
-    // 購入処理をまとめて実行
-    DB::transaction(function () use ($request, $id) {
-
-        // 商品を取得してロック
-        $product = Product::where('id', $id)
-            ->lockForUpdate()
-            ->firstOrFail();
-
-        $quantity = $request->quantity;
-
-        // 自分の商品は購入できない
-    if ((int) $product->user_id === (int) auth()->id()) {
-        throw ValidationException::withMessages([
-            'product' => '自分の商品は購入できません。',
-        ]);
-    }
-
-        // 在庫数を確認
-        if ($quantity > $product->stock) {
-            throw ValidationException::withMessages([
-                'quantity' => '在庫数が不足しています。',
-            ]);
-        }
-
-        // 在庫を減らす
-        $product->stock -= $quantity;
-        $product->save();
-
-        // 購入履歴を登録
-        Sale::create([
-            'user_id' => auth()->id(),
-            'product_id' => $product->id,
-            'quantity' => $quantity,
-        ]);
-    });
+    // Modelを呼び出して購入処理を実行
+    Product::purchaseProduct(
+        $productId,
+        $request->quantity,
+        auth()->id()
+    );
 
     return redirect('/')
-    ->with('success', '購入が完了しました。');
+        ->with('success', '購入が完了しました。');
 }
 
 public function create()
 {
-    $companies = Company::orderBy('id', 'asc')->get();
+    $companies = Company::getAllCompanies();
 
     return view('product_create', compact('companies'));
 }
 
-public function edit($id)
+public function edit($productId)
 {
-    $product = auth()->user()->products()->findOrFail($id);
-    $companies = Company::orderBy('id', 'asc')->get();
+    $product = Product::findUserProduct($productId, auth()->id());
+    $companies = Company::getAllCompanies();
 
     return view('product_edit', compact('product', 'companies'));
 }
 
-public function update(UpdateProductRequest $request, $id)
+public function update(UpdateProductRequest $request, $productId)
 {
     // ログイン中のユーザ自身の商品を取得
-    $product = auth()->user()->products()->findOrFail($id);
+    $product = Product::findUserProduct($productId, auth()->id());
 
-    // 入力された商品情報を更新
-    $product->product_name = $request->product_name;
-    $product->company_id = $request->company_id;
-    $product->description = $request->description;
-    $product->price = $request->price;
-    $product->stock = $request->stock;
+    // 更新する商品情報をまとめる
+    $productData = [
+        'product_name' => $request->product_name,
+        'company_id' => $request->company_id,
+        'description' => $request->description,
+        'price' => $request->price,
+        'stock' => $request->stock,
+    ];
 
     // 新しい画像が選択されている場合だけ保存
     if ($request->hasFile('img_path')) {
         $imagePath = $request->file('img_path')->store('products', 'public');
-
-        $product->img_path = '/storage/' . $imagePath;
+        $productData['img_path'] = '/storage/' . $imagePath;
     }
 
-    $product->save();
+    // Modelを呼び出して商品情報を更新
+    $product->updateProduct($productData);
 
-    return redirect('/mypage/products/' . $id)
+    return redirect('/mypage/products/' . $productId)
         ->with('success', '商品を更新しました。');
 }
 
@@ -160,25 +124,25 @@ public function store(StoreProductRequest $request)
     $imagePath = $request->file('img_path')->store('products', 'public');
 
     // 商品を登録
-    Product::create([
-        'product_name' => $request->product_name,
-        'company_id' => $request->company_id,
-        'description' => $request->description,
-        'img_path' => '/storage/' . $imagePath,
-        'price' => $request->price,
-        'stock' => $request->stock,
-        'user_id' => auth()->id(),
-    ]);
+    Product::createProduct([
+    'product_name' => $request->product_name,
+    'company_id' => $request->company_id,
+    'description' => $request->description,
+    'img_path' => '/storage/' . $imagePath,
+    'price' => $request->price,
+    'stock' => $request->stock,
+    'user_id' => auth()->id(),
+]);
 
     return redirect('/')
         ->with('success', '商品を登録しました。');
 }
     // 商品削除
-    public function destroy($id)
+    public function destroy($productId)
     {
-        $product = auth()->user()->products()->findOrFail($id);
+        $product = Product::findUserProduct($productId, auth()->id());
 
-        $product->delete();
+        $product->deleteProduct();
 
         return redirect('/mypage')->with('success', '商品を削除しました。');
 }

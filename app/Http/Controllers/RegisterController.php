@@ -2,25 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 
 // 新規ユーザ登録
 class RegisterController extends Controller
 {
-    public function store(Request $request)
+    public function store(RegisterRequest $request)
     {
-        $validated = $request->validate([
-            'name_kanji' => 'required|string|max:255',
-            'name' => 'required|string|max:255',
-            'name_kana' => 'nullable|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-            'company_id' => 'nullable|exists:companies,id',
+        // 入力チェック済みのデータを取得
+        $validated = $request->validated();
+
+        // ユーザ情報を保存
+        User::createUser([
+            'name' => $validated['name'],
+            'name_kanji' => $validated['name_kanji'],
+            'name_kana' => $validated['name_kana'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
         ]);
 
-        User::create($validated);
-
+        // 登録完了後、ログイン画面へ
         return redirect('/login')
             ->with('success', '新規登録が完了しました。');
     }

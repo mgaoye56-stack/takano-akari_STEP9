@@ -22,7 +22,7 @@ class AccountController extends Controller
     // バリデーション済みのデータを取得
     $validated = $request->validated();
 
-    $user->update($validated);
+    $user->updateAccount($validated);
 
     return redirect('/mypage')
         ->with('success', 'アカウント情報を更新しました。');

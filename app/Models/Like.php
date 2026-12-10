@@ -23,4 +23,30 @@ class Like extends Model
     {
         return $this->belongsTo(Product::class);
     }
+    // いいねの登録・解除
+    public static function toggleLike($productId, $userId): bool
+    {
+        // 商品が存在するか確認
+        $product = Product::findOrFail($productId);
+
+        // ログイン中のユーザが商品にいいねしているか確認
+        $like = self::where('user_id', $userId)
+            ->where('product_id', $product->id)
+            ->first();
+
+        if ($like) {
+            // すでにいいね済みなら解除
+            $like->delete();
+
+            return false;
+        }
+
+        // まだならいいねを登録
+        self::create([
+            'user_id' => $userId,
+            'product_id' => $product->id,
+        ]);
+
+        return true;
+    }
 }
